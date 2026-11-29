@@ -65,8 +65,8 @@ export const dossiers: Dossier[] = [
   {
     code: 'FILE-02', title: 'Reinforcement Learning', clearance: 'L3', art: 'eye',
     summary: {
-      zh: '用 PID、Soft Actor-Critic 与行为克隆训练自动驾驶小车循迹避障，在固定仿真回归集上评测与分析失败原因。',
-      en: 'Training a self-driving car to follow lanes and avoid obstacles with PID, Soft Actor-Critic and behaviour cloning, evaluated on a fixed simulation regression set with a failure analysis.',
+      zh: 'AI for Robotics 课程项目。用 PID、SAC 和模仿学习控制小车沿单排锥桶行驶，分析它什么时候能绕过障碍、什么时候会越界或停下。',
+      en: 'An AI for Robotics course project using PID, SAC and imitation learning to drive along a single row of cones and examine when the car passes obstacles, leaves the lane or stops.',
     },
     skills: [{ name: 'Soft Actor-Critic', level: 0.7 }, { name: 'Imitation learning', level: 0.65 }, { name: 'PID control', level: 0.7 }],
     tags: ['rl', 'sac', 'autonomous-driving'],
