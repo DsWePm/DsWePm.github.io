@@ -3,6 +3,7 @@ title: 基于 PID、SAC 与模仿学习的自动驾驶小车
 date: 2026-10-25
 category: ai
 status: shipped
+cover: images/projects/autonomous-car.webp
 tags: reinforcement-learning, sac, behavior-cloning, simulation
 summary: 墨尔本大学 AI for Robotics 课程项目。小车要沿锥桶行驶、判断能否绕过障碍，最后倒车入库。我负责共享道路观测和单侧路段的控制器，并参与整车集成。
 ---

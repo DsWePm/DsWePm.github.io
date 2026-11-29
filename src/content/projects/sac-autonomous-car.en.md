@@ -3,6 +3,7 @@ title: A self-driving car with PID, SAC and imitation learning
 date: 2026-10-25
 category: ai
 status: shipped
+cover: images/projects/autonomous-car.webp
 tags: reinforcement-learning, sac, behavior-cloning, simulation
 summary: An AI for Robotics course project at the University of Melbourne. Our car followed a cone-marked course, negotiated obstacles and reversed into a bay. I built the shared road observation and single-sided controller and contributed to system integration.
 ---
