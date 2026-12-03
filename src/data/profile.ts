@@ -58,8 +58,8 @@ export const dossiers: Dossier[] = [
   {
     code: 'PIN-01', title: { zh: '后AI时代人类文明该何去何从', en: 'Where Does Civilization Go After AI?' }, clearance: 'L1', art: 'skyline',
     summary: {
-      zh: '从 2026 年写到 2301 年以后，沿 115 个时间节点展开的一部未来编年史。',
-      en: 'A future chronicle told through 115 milestones, from 2026 to beyond 2301.',
+      zh: '从近期 AI 科研进展出发，沿 115 个时间节点推演 2301 年以后的人类文明。',
+      en: 'A forecast in 115 milestones, grounded in recent advances in AI and research.',
     },
     skills: [], tags: ['AI', '文明发展'],
     entry: { collection: 'log', slug: 'civilization-in-two-hundred-years' },
