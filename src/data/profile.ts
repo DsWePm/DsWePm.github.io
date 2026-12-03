@@ -56,10 +56,10 @@ export const profile = {
 
 export const dossiers: Dossier[] = [
   {
-    code: 'PIN-01', title: { zh: '两百年以后', en: 'Two Centuries From Now' }, clearance: 'L1', art: 'skyline',
+    code: 'PIN-01', title: { zh: '后AI时代人类文明该何去何从', en: 'Where Does Civilization Go After AI?' }, clearance: 'L1', art: 'skyline',
     summary: {
-      zh: '我对人类文明的一次推演：AI、能源与照护可能怎样改变劳动、家庭与人格权。',
-      en: 'My forecast of how AI, energy and care may reshape work, family and personhood.',
+      zh: '从 2026 年写到 2301 年以后，沿 115 个时间节点展开的一部未来编年史。',
+      en: 'A future chronicle told through 115 milestones, from 2026 to beyond 2301.',
     },
     skills: [], tags: ['AI', '文明发展'],
     entry: { collection: 'log', slug: 'civilization-in-two-hundred-years' },
