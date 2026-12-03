@@ -25,7 +25,7 @@ const ready = ref(false)
     <AsciiField />
     <!-- the landing holds: the archive stays centred on screen for half a screen of scrolling -->
     <div class="dwell">
-      <div class="pin"><SectionFrame id="archive" index="01" title="ARCHIVE" :subtitle="tr({ zh: '技能档案', en: 'Skill files' })"><DossierStack /></SectionFrame></div>
+      <div class="pin"><SectionFrame id="archive" index="01" title="PINNED" :subtitle="tr({ zh: '置顶日志 / 项目', en: 'Pinned posts / projects' })"><DossierStack /></SectionFrame></div>
       <div class="slack" aria-hidden="true" />
     </div>
     <SectionFrame id="log" index="02" title="LOG" :subtitle="tr({ zh: '文章 / 笔记', en: 'Articles / Notes' })"><PostIndex /></SectionFrame>

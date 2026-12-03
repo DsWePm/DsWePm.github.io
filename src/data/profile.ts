@@ -2,6 +2,7 @@
 // languages is written as { zh: '…', en: '…' }; a plain string is shown as is
 // in both (names, codes, tool names).
 import type { L } from '../composables/prefs'
+import type { Collection } from './posts'
 
 export interface Skill { name: string; level: number }
 export interface Dossier {
@@ -10,6 +11,7 @@ export interface Dossier {
   clearance: string
   summary: L
   skills: Skill[]
+  entry?: { collection: Collection; slug: string }
   tags: string[]
   art: string          // key into src/data/asciiArt.ts, shown when there is no video
   video?: string       // path under public/, e.g. 'video/dossier-ml.mp4' (muted loop)
@@ -53,6 +55,15 @@ export const profile = {
 }
 
 export const dossiers: Dossier[] = [
+  {
+    code: 'PIN-01', title: { zh: '两百年以后', en: 'Two Centuries From Now' }, clearance: 'L1', art: 'skyline',
+    summary: {
+      zh: '我对人类文明的一次推演：AI、能源与照护可能怎样改变劳动、家庭与人格权。',
+      en: 'My forecast of how AI, energy and care may reshape work, family and personhood.',
+    },
+    skills: [], tags: ['AI', '文明发展'],
+    entry: { collection: 'log', slug: 'civilization-in-two-hundred-years' },
+  },
   {
     code: 'FILE-01', title: 'LLM & Transformers', clearance: 'L3', art: 'brain',
     summary: {

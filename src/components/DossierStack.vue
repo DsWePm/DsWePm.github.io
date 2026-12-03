@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { dossiers } from '../data/profile'
+import { dossiers, type Dossier } from '../data/profile'
 import { art } from '../data/asciiArt'
 import { scramble } from '../composables/scramble'
-import { pathOf, postForDossier } from '../data/posts'
+import { entryBy, pathOf, postForDossier } from '../data/posts'
 import { tr } from '../composables/prefs'
 
 // Files stand side by side in a drawer, each showing only its spine; one is
@@ -93,7 +93,7 @@ function onMove(e: PointerEvent) {
 }
 /** a file with a write-up opens it; one without becomes the open file */
 function open(i: number) {
-  const p = postForDossier(dossiers[i].code)
+  const p = fileOf(dossiers[i])
   if (p) router.push(pathOf(p))
   else step(i)
 }
@@ -134,7 +134,7 @@ onBeforeUnmount(() => {
   drawer.value?.removeEventListener('wheel', onWheel)
 })
 
-const fileOf = (code: string) => postForDossier(code)
+const fileOf = (d: Dossier) => d.entry ? entryBy(d.entry.collection, d.entry.slug) : postForDossier(d.code)
 const bar = (v: number) => '█'.repeat(Math.round(v * 12)) + '░'.repeat(12 - Math.round(v * 12))
 </script>
 
@@ -142,7 +142,7 @@ const bar = (v: number) => '█'.repeat(Math.round(v * 12)) + '░'.repeat(12 - 
   <div class="dossiers">
     <div
       ref="drawer" class="drawer" :class="{ compact }" tabindex="0" data-cursor="slide"
-      aria-label="Skill files. Hover, scroll or use the arrow keys to browse, Enter to open."
+      :aria-label="tr({ zh: '置顶日志和项目。悬停、滚动或按方向键浏览，按回车打开。', en: 'Pinned posts and projects. Hover, scroll or use the arrow keys to browse, Enter to open.' })"
       @pointermove="onMove" @keydown="onKey"
     >
       <div class="rail" :style="{ transform: `rotateX(${tilt}deg)` }">
@@ -153,7 +153,7 @@ const bar = (v: number) => '█'.repeat(Math.round(v * 12)) + '░'.repeat(12 - 
             transform: `translate3d(${layout[i].x}px, ${layout[i].lift}px, 0) scale(${layout[i].scale})`,
             transformOrigin: `${layout[i].w / 2}px 60%`, opacity: layout[i].fade, width: `${openW}px`, zIndex: i,
           }"
-          :data-cursor="fileOf(d.code) ? 'open' : 'slide'"
+          :data-cursor="fileOf(d) ? 'open' : 'slide'"
           @click="open(i)"
         >
           <header class="spine mono">
@@ -178,7 +178,7 @@ const bar = (v: number) => '█'.repeat(Math.round(v * 12)) + '░'.repeat(12 - 
               <p class="label">{{ d.code }} · clearance {{ d.clearance }}</p>
               <h3>{{ tr(d.title) }}</h3>
               <p class="summary">{{ tr(d.summary) }}</p>
-              <ul class="skills mono">
+              <ul v-if="d.skills.length" class="skills mono">
                 <li v-for="s in d.skills" :key="s.name">
                   <span class="name">{{ s.name }}</span>
                   <span class="bar" aria-hidden="true">{{ bar(s.level) }}</span>
@@ -186,8 +186,8 @@ const bar = (v: number) => '█'.repeat(Math.round(v * 12)) + '░'.repeat(12 - 
                 </li>
               </ul>
               <p class="tags mono"><span v-for="t in d.tags" :key="t">#{{ t }}</span></p>
-              <p v-if="fileOf(d.code)" class="cue mono">
-                <span>[ OPEN FILE ]</span><span class="arrow" aria-hidden="true">──▶</span><span class="code">{{ fileOf(d.code)!.code }}</span>
+              <p v-if="fileOf(d)" class="cue mono">
+                <span>[ OPEN FILE ]</span><span class="arrow" aria-hidden="true">──▶</span><span class="code">{{ fileOf(d)!.code }}</span>
               </p>
             </div>
           </div>
